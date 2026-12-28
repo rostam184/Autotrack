@@ -1,0 +1,104 @@
+Tarkoitan tätä koko koodia. Kopioi kaikki alla olevasta laatikosta ja liitä GitHubin kohtaan Enter file contents here.
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoTrack – Auton historia</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: white;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #263449;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; color: #48a5ff; }
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+}
+h1 { font-size: 36px; margin-bottom: 12px; }
+p { color: #aab8ca; line-height: 1.6; }
+.search {
+  max-width: 500px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+input {
+  padding: 17px;
+  border-radius: 9px;
+  border: 1px solid #43536b;
+  background: #172338;
+  color: white;
+  font-size: 17px;
+}
+button {
+  padding: 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #1685ee;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+#result {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  background: #172338;
+  border-radius: 12px;
+  display: none;
+}
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #718198;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AutoTrack</div>
+  <div>GLOBAL VEHICLE HISTORY</div>
+</header>
+<section class="hero">
+  <h1>Every car has a history.</h1>
+  <p>Selvitä auton tiedot ja tutustu sen hintahistoriaan.</p>
+  <div class="search">
+    <input id="plate" placeholder="Rekisterinumero (esim. ABC-123)">
+    <button onclick="searchCar()">Hae auton tiedot</button>
+    <input id="vin" placeholder="Tai syötä VIN-numero">
+  </div>
+  <div id="result"></div>
+</section>
+<footer>AutoTrack © 2026 – Finland first, world next.</footer>
+<script>
+function searchCar() {
+  const plate = document.getElementById("plate").value.trim();
+  const vin = document.getElementById("vin").value.trim();
+  const result = document.getElementById("result");
+  if (!plate && !vin) {
+    alert("Syötä rekisterinumero tai VIN-numero.");
+    return;
+  }
+  result.style.display = "block";
+  result.innerHTML = "<h2>AutoTrack-haku</h2><p>Hakusi: " +
+    (plate || vin) +
+    "</p><p>Tämä on ensimmäinen demoversio. Oikeat ajoneuvotiedot ja hintahistoria lisätään myöhemmin luotettavista tietolähteistä.</p>";
+}
+</script>
+</body>
+</html>
+
+Tärkeää: kopioi koodi alusta loppuun. Kun olet liittänyt sen, paina Commit changes. 👍
